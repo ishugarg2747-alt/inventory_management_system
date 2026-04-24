@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profit Page</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f7fb;
+    margin:0;
+}
+
+/* MAIN LAYOUT */
+.container{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+/* LEFT SIDE */
+.left{
+    flex:2;
+}
+
+/* RIGHT SIDE (GRAPHS) */
+.right{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/* CARDS */
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0px 2px 8px rgba(0,0,0,0.1);
+}
+
+/* HEADINGS */
+h2{
+    text-align:center;
+    margin-top:15px;
+}
+
+/* INPUTS */
+input{
+    padding:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+/* BUTTON */
+button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:8px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+/* GRAPH BOX */
+.graph-box{
+    height:250px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Profit Dashboard</h2>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <!-- SUMMARY -->
+        <div class="card">
+            <h3 style="color:green;">Total Profit: ₹<span th:text="${totalProfit}"></span></h3>
+            <h3 style="color:red;">Total Expense: ₹<span th:text="${expense}"></span></h3>
+            <h3>Final Profit: ₹<span th:text="${finalProfit}"></span></h3>
+        </div>
+
+        <!-- ADD EXPENSE -->
+        <div class="card">
+            <form method="post" action="/addExpense">
+                <input name="reason" placeholder="Expense Reason" required>
+                <input name="amount" placeholder="Amount" required>
+                <button>Add Expense</button>
+            </form>
+        </div>
+
+        <!-- EXPENSE TABLE -->
+        <div class="card">
+            <h3>Expenses</h3>
+            <table>
+                <tr><th>Date</th><th>Reason</th><th>Amount</th></tr>
+
+                <tr th:each="e : ${expenses}">
+                    <td th:text="${e.date}"></td>
+                    <td th:text="${e.reason}"></td>
+                    <td th:text="${e.amount}"></td>
+                </tr>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <div class="card graph-box">
+            <canvas id="myChart"></canvas>
+        </div>
+
+        <div class="card graph-box">
+            <canvas id="profitChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<br>
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+<script>
+let labels = [];
+let values = [];
+</script>
+
+<script th:each="e : ${expenses}">
+labels.push("[[${e.date}]]");
+values.push([[${e.amount}]]);
+</script>
+
+<script>
+new Chart(document.getElementById("myChart"), {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Daily Expenses",
+            data: values
+        }]
+    }
+});
+</script>
+
+<script>
+let totalProfit = [[${totalProfit}]];
+let totalExpense = [[${expense}]];
+
+new Chart(document.getElementById("profitChart"), {
+    type: 'bar',
+    data: {
+        labels: ["Profit", "Expense"],
+        datasets: [{
+            label: "Amount",
+            data: [totalProfit, totalExpense],
+            backgroundColor: ["green", "red"]
+        }]
+    }
+});
+</script>

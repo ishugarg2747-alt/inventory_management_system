@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body{
+    font-family:Arial;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    margin:0;
+}
+
+/* MAIN CARD */
+.container{
+    width:320px;
+    margin:auto;
+    margin-top:80px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+/* WELCOME TEXT */
+.welcome{
+    font-size:18px;
+    color:#555;
+    margin-bottom:10px;
+}
+
+/* INPUTS */
+input{
+    width:90%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+/* BUTTON */
+button{
+    width:95%;
+    padding:10px;
+    margin-top:10px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+hr{
+    margin:20px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="welcome">✨ Welcome to Your Store ✨</div>
+
+    <h2>Login</h2>
+
+    <!-- LOGIN -->
+    <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Enter Username" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <hr>
+
+    <h3>New User? Signup</h3>
+
+    <!-- SIGNUP -->
+    <form action="/signup" method="post">
+        <input type="text" name="username" placeholder="Create Username" required>
+        <input type="password" name="password" placeholder="Create Password" required>
+        <button type="submit">Signup</button>
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f7fb;
+    margin:0;
+}
+
+h2{
+    text-align:center;
+    margin-top:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin:20px auto;
+    width:95%;
+    border-radius:10px;
+    box-shadow:0px 2px 8px rgba(0,0,0,0.1);
+}
+
+form{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+}
+
+input, select{
+    padding:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+    min-width:120px;
+}
+
+button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th{
+    background:#eaf4ff;
+}
+
+th, td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+h3{
+    margin-top:15px;
+}
+
+a{
+    text-decoration:none;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Inventory Dashboard</h2>
+
+<a href="/profit">
+<button style="margin:10px;">View Profit Page 💰</button>
+</a>
+
+<div class="card">
+<form method="post" action="/add">
+
+<input name="name" placeholder="Product Name" required>
+
+<select name="category" required>
+<option value="">Select Category</option>
+<option>Spices</option>
+<option>Dairy</option>
+<option>Snacks</option>
+<option>Beverages</option>
+<option>Bakery</option>
+</select>
+
+<input name="mrp" placeholder="MRP" required>
+<input name="buyPrice" placeholder="Buy Price" required>
+<input name="stock" placeholder="Stock" required>
+<input name="minStock" placeholder="Min Stock">
+
+<input type="date" name="mfgDate">
+<input type="date" name="expiryDate">
+
+<button>Add Product</button>
+
+</form>
+</div>
+
+<div class="card">
+
+<!-- SPICES -->
+<h3>Spices</h3>
+<table>
+<tr><th>ID</th><th>Name</th><th>Stock</th><th>Status</th><th>Profit</th><th>Action</th></tr>
+
+<tr th:each="p,stat : ${products}" th:if="${p.category == 'Spices'}">
+<td th:text="${stat.count}"></td>
+<td th:text="${p.name}"></td>
+<td th:text="${p.stock}"></td>
+<td>
+<span th:if="${p.stock < p.minStock}" style="color:red;">⚠ LOW</span>
+<span th:if="${p.stock >= p.minStock}" style="color:green;">OK</span>
+</td>
+<td th:text="${p.profit}"></td>
+<td>
+<a th:href="@{'/increase/' + ${p.id}}">+ Add</a> |
+<a th:href="@{'/sell/' + ${p.id}}">Sell</a> |
+<a th:href="@{'/cancel/' + ${p.id}}">Cancel</a> |
+<a th:href="@{'/delete/' + ${p.id}}">Delete</a>
+</td>
+</tr>
+
+</table>
+
+
+<!-- SNACKS -->
+<h3>Snacks</h3>
+<table>
+<tr><th>ID</th><th>Name</th><th>Stock</th><th>Status</th><th>Profit</th><th>Action</th></tr>
+
+<tr th:each="p,stat : ${products}" th:if="${p.category == 'Snacks'}">
+<td th:text="${stat.count}"></td>
+<td th:text="${p.name}"></td>
+<td th:text="${p.stock}"></td>
+<td>
+<span th:if="${p.stock < p.minStock}" style="color:red;">⚠ LOW</span>
+<span th:if="${p.stock >= p.minStock}" style="color:green;">OK</span>
+</td>
+<td th:text="${p.profit}"></td>
+<td>
+<a th:href="@{'/increase/' + ${p.id}}">+ Add</a> |
+<a th:href="@{'/sell/' + ${p.id}}">Sell</a> |
+<a th:href="@{'/cancel/' + ${p.id}}">Cancel</a> |
+<a th:href="@{'/delete/' + ${p.id}}">Delete</a>
+</td>
+</tr>
+
+</table>
+
+
+<!-- BEVERAGES -->
+<h3>Beverages</h3>
+<table>
+<tr><th>ID</th><th>Name</th><th>Stock</th><th>Status</th><th>Profit</th><th>Action</th></tr>
+
+<tr th:each="p,stat : ${products}" th:if="${p.category == 'Beverages'}">
+<td th:text="${stat.count}"></td>
+<td th:text="${p.name}"></td>
+<td th:text="${p.stock}"></td>
+<td>
+<span th:if="${p.stock < p.minStock}" style="color:red;">⚠ LOW</span>
+<span th:if="${p.stock >= p.minStock}" style="color:green;">OK</span>
+</td>
+<td th:text="${p.profit}"></td>
+<td>
+<a th:href="@{'/increase/' + ${p.id}}">+ Add</a> |
+<a th:href="@{'/sell/' + ${p.id}}">Sell</a> |
+<a th:href="@{'/cancel/' + ${p.id}}">Cancel</a> |
+<a th:href="@{'/delete/' + ${p.id}}">Delete</a>
+</td>
+</tr>
+
+</table>
+
+
+<!-- DAIRY -->
+<h3>Dairy</h3>
+<table>
+<tr><th>ID</th><th>Name</th><th>Stock</th><th>MFG</th><th>Expiry</th><th>Status</th><th>Profit</th><th>Action</th></tr>
+
+<tr th:each="p,stat : ${products}" th:if="${p.category == 'Dairy'}">
+<td th:text="${stat.count}"></td>
+<td th:text="${p.name}"></td>
+<td th:text="${p.stock}"></td>
+<td th:text="${p.mfgDate}"></td>
+<td th:text="${p.expiryDate}"></td>
+
+<td>
+<span th:if="${p.status == 'EXPIRED'}" style="color:red;">❌ EXPIRED</span>
+<span th:if="${p.status == 'EXPIRING SOON'}" style="color:orange;">⚠ EXPIRING SOON</span>
+<span th:if="${p.status != 'EXPIRED'}">
+<br>
+<span th:if="${p.stock < p.minStock}" style="color:red;">⚠ LOW</span>
+<span th:if="${p.stock >= p.minStock}" style="color:green;">OK</span>
+</span>
+</td>
+
+<td th:text="${p.profit}"></td>
+
+<td>
+<a th:href="@{'/increase/' + ${p.id}}">+ Add</a> |
+<a th:href="@{'/sell/' + ${p.id}}">Sell</a> |
+<a th:href="@{'/cancel/' + ${p.id}}">Cancel</a> |
+<a th:href="@{'/delete/' + ${p.id}}">Delete</a>
+</td>
+</tr>
+
+</table>
+
+
+<!-- BAKERY -->
+<h3>Bakery</h3>
+<table>
+<tr><th>ID</th><th>Name</th><th>Stock</th><th>MFG</th><th>Expiry</th><th>Status</th><th>Profit</th><th>Action</th></tr>
+
+<tr th:each="p,stat : ${products}" th:if="${p.category == 'Bakery'}">
+<td th:text="${stat.count}"></td>
+<td th:text="${p.name}"></td>
+<td th:text="${p.stock}"></td>
+<td th:text="${p.mfgDate}"></td>
+<td th:text="${p.expiryDate}"></td>
+
+<td>
+<span th:if="${p.status == 'EXPIRED'}" style="color:red;">❌ EXPIRED</span>
+<span th:if="${p.status == 'EXPIRING SOON'}" style="color:orange;">⚠ EXPIRING SOON</span>
+<span th:if="${p.status != 'EXPIRED'}">
+<br>
+<span th:if="${p.stock < p.minStock}" style="color:red;">⚠ LOW</span>
+<span th:if="${p.stock >= p.minStock}" style="color:green;">OK</span>
+</span>
+</td>
+
+<td th:text="${p.profit}"></td>
+
+<td>
+<a th:href="@{'/increase/' + ${p.id}}">+ Add</a> |
+<a th:href="@{'/sell/' + ${p.id}}">Sell</a> |
+<a th:href="@{'/cancel/' + ${p.id}}">Cancel</a> |
+<a th:href="@{'/delete/' + ${p.id}}">Delete</a>
+</td>
+</tr>
+
+</table>
+</div>
+
+</body>
+</html>
